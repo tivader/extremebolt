@@ -1,0 +1,28 @@
+---
+interface Props {
+  size?: number;
+}
+const { size = 80 } = Astro.props;
+---
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width={size} height={size}>
+  <!-- Bolt 1: copper -->
+  <g transform="rotate(-45, 40, 40)">
+    <polygon points="40,8 49.6,13.5 49.6,24.5 40,30 30.4,24.5 30.4,13.5" fill="none" stroke="#B8784A" stroke-width="2.5" stroke-linejoin="round"/>
+    <rect x="36.5" y="30" width="7" height="30" fill="none" stroke="#B8784A" stroke-width="2.5" rx="0.5"/>
+    <line x1="36.5" y1="38" x2="43.5" y2="36" stroke="#B8784A" stroke-width="1.5"/>
+    <line x1="36.5" y1="43" x2="43.5" y2="41" stroke="#B8784A" stroke-width="1.5"/>
+    <line x1="36.5" y1="48" x2="43.5" y2="46" stroke="#B8784A" stroke-width="1.5"/>
+    <line x1="36.5" y1="53" x2="43.5" y2="51" stroke="#B8784A" stroke-width="1.5"/>
+    <line x1="36.5" y1="58" x2="43.5" y2="56" stroke="#B8784A" stroke-width="1.5"/>
+  </g>
+  <!-- Bolt 2: dark graphite -->
+  <g transform="rotate(45, 40, 40)">
+    <polygon points="40,8 49.6,13.5 49.6,24.5 40,30 30.4,24.5 30.4,13.5" fill="none" stroke="#2D2F36" stroke-width="2.5" stroke-linejoin="round"/>
+    <rect x="36.5" y="30" width="7" height="30" fill="none" stroke="#2D2F36" stroke-width="2.5" rx="0.5"/>
+    <line x1="36.5" y1="38" x2="43.5" y2="36" stroke="#2D2F36" stroke-width="1.5"/>
+    <line x1="36.5" y1="43" x2="43.5" y2="41" stroke="#2D2F36" stroke-width="1.5"/>
+    <line x1="36.5" y1="48" x2="43.5" y2="46" stroke="#2D2F36" stroke-width="1.5"/>
+    <line x1="36.5" y1="53" x2="43.5" y2="51" stroke="#2D2F36" stroke-width="1.5"/>
+    <line x1="36.5" y1="58" x2="43.5" y2="56" stroke="#2D2F36" stroke-width="1.5"/>
+  </g>
+</svg>

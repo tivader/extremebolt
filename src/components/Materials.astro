@@ -1,0 +1,141 @@
+---
+import { materials } from '../data/site';
+---
+<section class="materials" id="materials">
+  <div class="sec-header">
+    <div>
+      <div class="sec-label">Материалы</div>
+      <div class="sec-title">Сплавы, с которыми<br>мы работаем</div>
+    </div>
+    <div class="sec-subtitle">Прутки со складской программой и под заказ. Полная документация на материал.</div>
+  </div>
+
+  <div class="mat-grid">
+    {materials.map(mat => (
+      <div class="mat-card">
+        <div class="mat-title">{mat.title}</div>
+        <div class="mat-codes">{mat.codes}</div>
+        <div class="mat-specs">
+          <strong>{mat.strength}</strong> · {mat.specDetails}
+        </div>
+        <div class="mat-use">{mat.use}</div>
+        <div class={`mat-stock ${mat.stock}`}>{mat.stockLabel}</div>
+      </div>
+    ))}
+  </div>
+
+  <div class="mat-footnote">
+    <p><strong>Другие сплавы:</strong> Hastelloy C-276 (ХН65МВУ), Monel 400, Incoloy 825 и др. — сообщите марку, и мы рассчитаем стоимость.</p>
+    <p><strong>Крепёж для H₂S-сред:</strong> изготавливаем из материалов, соответствующих ISO 15156 / ГОСТ Р ИСО 15156 — заказная позиция, уточняйте сроки.</p>
+  </div>
+</section>
+
+<style>
+  .materials {
+    padding: 96px 48px;
+    max-width: 1320px;
+    margin: 0 auto;
+  }
+  .mat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .mat-card {
+    background: var(--bg-card);
+    padding: 40px 36px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+  .mat-card::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 0;
+    background: var(--accent);
+    transition: height 0.4s ease;
+  }
+  .mat-card:hover { background: var(--bg-white); }
+  .mat-card:hover::after { height: 100%; }
+  .mat-title {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: var(--text);
+  }
+  .mat-codes {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+  .mat-specs {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin-bottom: 16px;
+  }
+  .mat-specs strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+  .mat-use {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-light);
+  }
+  .mat-stock {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 14px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .mat-stock.in-stock { color: var(--green); }
+  .mat-stock.on-order { color: var(--text-muted); }
+  .mat-stock::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .mat-footnote {
+    margin-top: 32px;
+    padding: 24px 28px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .mat-footnote p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin: 0;
+  }
+  .mat-footnote strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  @media (max-width: 768px) {
+    .materials { padding: 64px 24px; }
+    .mat-grid { grid-template-columns: 1fr; }
+    .mat-card { padding: 28px 24px; }
+  }
+</style>

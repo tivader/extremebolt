@@ -1,0 +1,124 @@
+---
+import { products, standards, threads } from '../data/site';
+---
+<section class="products" id="products">
+  <div class="sec-header">
+    <div>
+      <div class="sec-label">Продукция</div>
+      <div class="sec-title">Что мы изготавливаем</div>
+    </div>
+  </div>
+
+  <div class="prod-showcase">
+    <div class="showcase-img"><img src="/multiple_rods.png" alt="Шпильки резьбовые из суперсплавов" /></div>
+    <div class="showcase-img"><img src="/bolts.png" alt="Болты шестигранные — раскладка" /></div>
+    <div class="showcase-img"><img src="/sets.png" alt="Комплект шпилька + гайки + шайбы" /></div>
+  </div>
+
+  <div class="prod-content">
+    <div class="prod-col">
+      <h3>Номенклатура</h3>
+      <ul class="prod-list">
+        {products.map(p => (
+          <li><span class="prod-name">{p}</span></li>
+        ))}
+      </ul>
+    </div>
+    <div class="prod-col">
+      <h3>Стандарты</h3>
+      <ul class="prod-list">
+        {standards.map(s => (
+          <li>
+            <span class="prod-name">{s.name}</span>
+            <span class="prod-codes">{s.codes}</span>
+          </li>
+        ))}
+      </ul>
+
+    </div>
+    <div class="prod-col">
+      <h3>Типы резьб</h3>
+      <ul class="prod-list">
+        {threads.map(t => (
+          <li><span class="prod-name">{t}</span></li>
+        ))}
+      </ul>
+      <p class="thread-note">Все резьбы нарезные на CNC — точный профиль даже в самых вязких сплавах.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .products {
+    padding: 96px 48px;
+    background: var(--bg-soft);
+  }
+  .products > :global(*) {
+    max-width: 1320px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .prod-showcase {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2px;
+    margin-bottom: 56px;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .showcase-img {
+    aspect-ratio: 4/3;
+    background: var(--bg);
+    overflow: hidden;
+    position: relative;
+  }
+  .showcase-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .prod-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 48px;
+  }
+  .thread-note {
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+  h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    color: var(--text);
+  }
+  .prod-list {
+    list-style: none;
+    font-size: 15px;
+  }
+  .prod-list li {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+  }
+  .prod-name { font-weight: 600; color: var(--text); }
+  .prod-codes {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text-muted);
+    text-align: right;
+  }
+  @media (max-width: 900px) {
+    .products { padding: 64px 24px; }
+    .prod-content { grid-template-columns: 1fr; gap: 40px; }
+  }
+  @media (max-width: 640px) {
+    .prod-showcase { grid-template-columns: 1fr; }
+  }
+</style>

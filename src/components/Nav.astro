@@ -1,0 +1,78 @@
+---
+---
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-brand">
+      <img src="/extremebolt_logo_large.png" alt="ЭКСТРИМБОЛТ" class="nav-logo" />
+    </a>
+    <div class="nav-links">
+      <a href="#materials">Материалы</a>
+      <a href="#products">Продукция</a>
+      <a href="#quality">Качество</a>
+      <a href="#contacts">Контакты</a>
+      <a href="#request" class="nav-btn">Запрос</a>
+    </div>
+  </div>
+</nav>
+
+<style>
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 0 48px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(27, 36, 50, 0.95);
+    backdrop-filter: blur(24px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .nav-inner {
+    max-width: 1320px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+  }
+  .nav-logo {
+    height: 36px;
+    width: auto;
+    filter: brightness(0) invert(1);
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-on-dark-dim);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text-on-dark); }
+  .nav-links .nav-btn {
+    color: #fff;
+    background: var(--accent);
+    padding: 8px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: background 0.2s;
+  }
+  .nav-links .nav-btn:hover { background: var(--accent-dark); }
+
+  @media (max-width: 640px) {
+    nav { padding: 0 20px; }
+    .nav-links a:not(.nav-btn) { display: none; }
+  }
+</style>

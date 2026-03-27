@@ -1,0 +1,103 @@
+---
+import { qualityChecks } from '../data/site';
+---
+<section class="quality" id="quality">
+  <div class="sec-label">Контроль качества</div>
+  <div class="sec-title" style="margin-bottom: 48px;">Каждая деталь —<br>с паспортом</div>
+
+  <div class="quality-layout">
+    <div class="quality-text">
+      <h3>Что мы контролируем</h3>
+      <div class="q-grid">
+        {qualityChecks.map(check => (
+          <div class="q-item">{check}</div>
+        ))}
+      </div>
+    </div>
+
+    <div class="quality-doc-box">
+      <h4>Документация</h4>
+      <p>С каждой партией: <span class="doc-highlight">паспорт качества</span>, <span class="doc-highlight">протокол механических испытаний</span>, <span class="doc-highlight">сертификат на материал</span> с номером плавки и химсоставом.</p>
+      <div class="quality-nace">
+        Для крепежа из материалов, соответствующих<br>
+        ISO 15156-3 / ГОСТ Р ИСО 15156-3 — указываем<br>
+        соответствие в паспорте качества
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .quality {
+    padding: 96px 48px;
+    max-width: 1320px;
+    margin: 0 auto;
+  }
+  .quality-layout {
+    display: grid;
+    grid-template-columns: 5fr 4fr;
+    gap: 72px;
+    align-items: start;
+  }
+  h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    color: var(--text);
+  }
+  .q-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 24px;
+  }
+  .q-item {
+    font-size: 14px;
+    color: var(--text-secondary);
+    padding: 10px 0;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .q-item::before {
+    content: "\25C6";
+    font-size: 7px;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+  .quality-doc-box {
+    background: var(--bg-card);
+    padding: 36px 32px;
+    border-radius: 8px;
+    border: 1px solid var(--border-light);
+  }
+  .quality-doc-box h4 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--text);
+  }
+  .quality-doc-box p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+  }
+  .doc-highlight {
+    color: var(--text);
+    font-weight: 500;
+  }
+  .quality-nace {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-light);
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  @media (max-width: 768px) {
+    .quality { padding: 64px 24px; }
+    .quality-layout { grid-template-columns: 1fr; gap: 40px; }
+    .q-grid { grid-template-columns: 1fr; }
+  }
+</style>

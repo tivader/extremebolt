@@ -1,0 +1,81 @@
+---
+import '../styles/global.css';
+import { site } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  path?: string;
+}
+
+const { title = site.title, description = site.description, path = '' } = Astro.props;
+const canonicalUrl = `https://${site.domain}${path}`;
+---
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <!-- Canonical -->
+  <link rel="canonical" href={canonicalUrl}>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <!-- Open Graph -->
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:url" content={canonicalUrl}>
+  <meta property="og:site_name" content={site.brand}>
+  <meta property="og:image" content={`https://${site.domain}/og-preview.png`}>
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content={title}>
+  <meta name="twitter:description" content={description}>
+  <meta name="twitter:image" content={`https://${site.domain}/og-preview.png`}>
+  <!-- Schema.org -->
+  <script type="application/ld+json" is:inline>
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "ЭкстримБолт",
+    "legalName": "ООО «Немассовое производство»",
+    "url": "https://extremebolt.ru",
+    "logo": "https://extremebolt.ru/extremebolt_logo.png",
+    "image": "https://extremebolt.ru/og-preview.png",
+    "description": "Производство крепежа из жаропрочных и коррозионностойких суперсплавов: Inconel 625/718, 17-4PH, MP35N, Hastelloy.",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "ул. 2-я Почепская, 42А",
+      "addressLocality": "Брянск",
+      "addressCountry": "RU"
+    },
+    "telephone": "+79003665566",
+    "email": "info@nonmass.ru",
+    "openingHours": "Mo-Fr 09:00-18:00",
+    "areaServed": ["RU", "CIS"],
+    "knowsAbout": ["Inconel 625", "Inconel 718", "17-4PH", "MP35N", "Hastelloy C-276", "CNC machining", "Superalloy fasteners"]
+  }
+  </script>
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript" is:inline>
+    (function(m,e,t,r,i,k,a){
+      m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+      m[i].l=1*new Date();
+      for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+      k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=108221360', 'ym');
+    ym(108221360, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/108221360" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+</head>
+<body>
+  <slot />
+</body>
+</html>

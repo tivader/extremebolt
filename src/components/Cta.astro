@@ -1,0 +1,235 @@
+---
+import { site } from '../data/site';
+---
+<section class="cta" id="request">
+  <div class="cta-inner">
+    <div class="cta-left">
+      <h2>Расскажите, что <span class="accent">вам нужно</span></h2>
+      <p>Материал, размер, количество, тип резьбы. Рассчитаем стоимость и сроки в течение одного рабочего дня.</p>
+      <div class="cta-contact-block">
+        <a href={site.phoneHref}>{site.phone}</a>
+        <a href={`mailto:${site.email}`} class="email-link">{site.email}</a>
+      </div>
+    </div>
+    <div>
+      <form class="cta-form" id="contact-form">
+        <div class="cta-row">
+          <input type="text" name="name" placeholder="Имя" required>
+          <input type="tel" name="phone" placeholder="Телефон" required>
+        </div>
+        <input type="email" name="email" placeholder="E-mail">
+        <textarea name="message" placeholder="Например: шпилька М16×120, Inconel 625, 20 шт, метрическая резьба"></textarea>
+        <label class="cta-consent">
+          <input type="checkbox" id="consent" required>
+          <span>Отправляя форму, вы соглашаетесь на <a href="/privacy" target="_blank">обработку персональных данных</a></span>
+        </label>
+        <button class="cta-submit" type="submit">Отправить запрос</button>
+        <div class="cta-status" id="form-status"></div>
+        <p class="cta-fine">Ответим в течение 1 рабочего дня.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta {
+    padding: 96px 48px;
+    background: var(--bg-dark);
+    position: relative;
+    overflow: hidden;
+  }
+  .cta::before {
+    content: "";
+    position: absolute;
+    top: -120px;
+    right: -120px;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(184,120,74,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cta-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 72px;
+    align-items: start;
+    position: relative;
+    z-index: 1;
+    max-width: 1320px;
+    margin: 0 auto;
+  }
+  h2 {
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+    color: var(--text-on-dark);
+  }
+  h2 .accent { color: var(--accent); }
+  .cta-left p {
+    font-size: 16px;
+    color: var(--text-on-dark-dim);
+    line-height: 1.7;
+    margin-bottom: 36px;
+    max-width: 420px;
+  }
+  .cta-contact-block {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .cta-contact-block a {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-on-dark);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .cta-contact-block a:hover { color: var(--accent); }
+  .cta-contact-block .email-link {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--text-on-dark-dim);
+  }
+  .cta-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .cta-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .cta-form input:not([type="checkbox"]),
+  .cta-form textarea {
+    width: 100%;
+    padding: 16px 18px;
+    font-family: var(--font);
+    font-size: 14px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 6px;
+    background: rgba(255,255,255,0.06);
+    color: var(--text-on-dark);
+    outline: none;
+    transition: border-color 0.25s, background 0.25s;
+  }
+  .cta-form input:not([type="checkbox"])::placeholder,
+  .cta-form textarea::placeholder {
+    color: var(--text-on-dark-dim);
+  }
+  .cta-form input:not([type="checkbox"]):focus,
+  .cta-form textarea:focus {
+    border-color: var(--accent);
+    background: rgba(184, 120, 74, 0.06);
+  }
+  .cta-form textarea {
+    min-height: 100px;
+    resize: vertical;
+  }
+  .cta-submit {
+    align-self: flex-start;
+    padding: 16px 40px;
+    font-family: var(--font);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    border: none;
+    border-radius: 6px;
+    background: var(--accent);
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .cta-submit:hover { background: var(--accent-dark); }
+  .cta-submit:active { transform: scale(0.98); }
+  .cta-fine {
+    font-size: 12px;
+    color: var(--text-on-dark-dim);
+    margin-top: 4px;
+  }
+
+  .cta-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+  }
+  .cta-consent input[type="checkbox"] {
+    margin-top: 3px;
+    accent-color: var(--accent);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .cta-consent span {
+    font-size: 12px;
+    color: var(--text-on-dark-dim);
+    line-height: 1.5;
+  }
+  .cta-consent a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .cta-consent a:hover {
+    border-bottom-color: var(--accent);
+  }
+  .cta-status {
+    font-size: 14px;
+    line-height: 1.5;
+    min-height: 20px;
+  }
+  .cta-status.success { color: var(--green); }
+  .cta-status.error { color: #e05555; }
+  .cta-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  @media (max-width: 768px) {
+    .cta { padding: 64px 24px; }
+    .cta-inner { grid-template-columns: 1fr; gap: 48px; }
+    .cta-row { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement;
+  const status = document.getElementById('form-status')!;
+  const btn = form.querySelector('.cta-submit') as HTMLButtonElement;
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    btn.disabled = true;
+    btn.textContent = 'Отправка...';
+    status.className = 'cta-status';
+    status.textContent = '';
+
+    const fd = new FormData(form);
+    const data = Object.fromEntries(fd.entries());
+
+    try {
+      const res = await fetch('/api/contact.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      if (res.ok) {
+        status.className = 'cta-status success';
+        status.textContent = 'Заявка отправлена! Мы свяжемся с вами в течение рабочего дня.';
+        form.reset();
+      } else {
+        const err = await res.json();
+        throw new Error(err.error || 'Ошибка');
+      }
+    } catch (err) {
+      status.className = 'cta-status error';
+      status.textContent = 'Не удалось отправить. Позвоните нам или напишите на info@nonmass.ru';
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Отправить запрос';
+    }
+  });
+</script>

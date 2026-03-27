@@ -1,0 +1,174 @@
+---
+import { site } from '../data/site';
+---
+<section class="contacts" id="contacts">
+  <div class="contacts-inner">
+    <div class="contacts-info">
+      <div class="sec-label">Контакты</div>
+      <div class="sec-title" style="margin-bottom: 40px;">Как с нами связаться</div>
+
+      <div class="contact-grid">
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">Офис</div>
+            <div class="contact-value">{site.address}</div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">Телефон</div>
+            <a href={site.phoneHref} class="contact-value contact-link">{site.phone}</a>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">Email</div>
+            <a href={`mailto:${site.email}`} class="contact-value contact-link">{site.email}</a>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">Режим работы</div>
+            <div class="contact-value">{site.hours}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contacts-company">
+      <div class="company-card">
+        <h4>Юридическое лицо</h4>
+        <p class="company-name">{site.company}</p>
+        <p class="company-inn">ИНН {site.inn}</p>
+      </div>
+      <div class="company-about">
+        <h4>О компании</h4>
+        <p>Более 10 лет закупаем, храним и обрабатываем суперсплавы на основе никеля, кобальта и высокопрочные нержавеющие стали. Собственное CNC-производство, складская программа материалов, полная документация от плавки до готового изделия.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contacts {
+    padding: 96px 48px;
+    background: var(--bg-soft);
+  }
+  .contacts-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 72px;
+    align-items: start;
+    max-width: 1320px;
+    margin: 0 auto;
+  }
+  .contact-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .contact-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .contact-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+  }
+  .contact-value {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .contact-link {
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .contact-link:hover { color: var(--accent); }
+
+  .contacts-company {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .company-card {
+    background: var(--bg-card);
+    padding: 32px;
+    border-radius: 8px;
+    border: 1px solid var(--border-light);
+  }
+  .company-card h4 {
+    font-size: 16px;
+    font-family: var(--font);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+  .company-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .company-inn {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .company-about {
+    background: var(--bg-card);
+    padding: 32px;
+    border-radius: 8px;
+    border: 1px solid var(--border-light);
+  }
+  .company-about h4 {
+    font-size: 16px;
+    font-family: var(--font);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+  .company-about p {
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  @media (max-width: 768px) {
+    .contacts { padding: 64px 24px; }
+    .contacts-inner { grid-template-columns: 1fr; gap: 48px; }
+  }
+</style>
